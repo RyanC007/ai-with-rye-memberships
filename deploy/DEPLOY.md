@@ -1,11 +1,21 @@
-# Deploying to the VM (rebirth.aiwithrye.com)
+# Deploying to the portal VM (rebirth.aiwithrye.com)
 
-The main aiwithrye.com Astro site stays untouched. The portal runs as a second
-Node process on port 3001 behind the same Nginx.
+The portal runs on its own VM, separate from the aiwithrye.com Astro site.
+Nothing on the content VM changes.
+
+## Prerequisites (fresh VM)
+
+```bash
+# Node 20+ (NodeSource) — skip if already installed
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo bash -
+sudo apt-get install -y nodejs nginx certbot python3-certbot-nginx git
+node --version   # expect v22.x (v20+ required)
+```
 
 ## 0. DNS
 
-Add an A record: `rebirth.aiwithrye.com` → the VM's IP. Wait until it resolves.
+Add an A record: `rebirth.aiwithrye.com` → **the portal VM's IP** (not the
+Astro VM). Wait until it resolves (`dig +short rebirth.aiwithrye.com`).
 
 ## 1. Get the code onto the VM
 

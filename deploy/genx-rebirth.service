@@ -1,0 +1,23 @@
+# GenX Rebirth portal — systemd unit
+# Install: copy to /etc/systemd/system/genx-rebirth.service
+#          systemctl daemon-reload && systemctl enable --now genx-rebirth
+# Logs:    journalctl -u genx-rebirth -f
+#
+# Adjust User and WorkingDirectory to match your VM layout.
+
+[Unit]
+Description=GenX Rebirth membership portal (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/genx-rebirth
+# .env.local in WorkingDirectory is read by Next.js automatically
+ExecStart=/usr/bin/npm run start -- -p 3001
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
